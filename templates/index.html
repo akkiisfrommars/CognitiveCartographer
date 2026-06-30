@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cognitive Cartographer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://unpkg.com/cytoscape/dist/cytoscape.min.js"></script>
+</head>
+<body>
+    <h1>Cognitive Cartographer</h1>
+
+    <div class="container">
+        <div class="controls">
+            <h2>Add Concept</h2>
+            <input type="text" id="conceptInput" placeholder="Enter a new concept...">
+            <button id="addConceptBtn">Add Concept</button>
+
+            <h2>Add Relationship</h2>
+            <select id="sourceInput">
+                <option value="">-- Select Source --</option>
+            </select>
+            <select id="targetInput">
+                <option value="">-- Select Target --</option>
+            </select>
+            <input type="text" id="relationshipTypeInput" placeholder="Relationship type (e.g., 'is_a', 'part_of')">
+            <button id="addRelationshipBtn">Add Relationship</button>
+
+            <h2>Search Concepts</h2>
+            <input type="text" id="searchInput" placeholder="Search for a concept...">
+            <div id="searchResults"></div>
+        </div>
+
+        <div class="visualization">
+            <h2>Concept Map</h2>
+            <div id="graphContainer" style="width: 800px; height: 600px; border: 1px solid #ccc;"></div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
